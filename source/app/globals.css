@@ -1,0 +1,140 @@
+/* Context Window — design tokens (DESIGN-SPEC v1.0.1).
+   API-first product; this stylesheet dresses the single static home page. */
+:root {
+  /* Status colors — map to episode terminal states */
+  --color-status-ready: #16a34a;
+  --color-status-safe-mode: #d97706;
+  --color-status-safe-mode-text: #b45309;
+  --color-status-failed: #dc2626;
+  --color-status-running: #2563eb;
+
+  /* Primary actions */
+  --color-primary: #1d4ed8;
+  --color-primary-hover: #1e40af;
+
+  /* Surfaces */
+  --color-surface: #f8fafc;
+  --color-surface-elevated: #ffffff;
+  --color-border: #e2e8f0;
+
+  /* Text */
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #475569;
+  --color-text-muted: #94a3b8;
+
+  /* Code / JSON display */
+  --color-code-bg: #1e293b;
+  --color-code-text: #e2e8f0;
+
+  --font-family-mono: "JetBrains Mono", "Fira Code", monospace;
+  --font-family-sans: "Inter", system-ui, sans-serif;
+
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-family-sans);
+  line-height: 1.5;
+}
+
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--spacing-8) var(--spacing-4);
+}
+
+h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-2);
+}
+
+h2 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-top: var(--spacing-8);
+  margin-bottom: var(--spacing-3);
+  color: var(--color-text-secondary);
+}
+
+.tagline {
+  color: var(--color-text-secondary);
+}
+
+.pipeline,
+code {
+  font-family: var(--font-family-mono);
+}
+
+.pipeline {
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+  padding: var(--spacing-4);
+  border-radius: 6px;
+  font-size: 0.875rem;
+  overflow-x: auto;
+}
+
+.routes {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-3);
+}
+
+.routes li {
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  padding: var(--spacing-3) var(--spacing-4);
+}
+
+.routes code {
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.routes span {
+  color: var(--color-text-secondary);
+  font-size: 0.875rem;
+}
+
+footer {
+  margin-top: var(--spacing-8);
+  padding-top: var(--spacing-4);
+  border-top: 1px solid var(--color-border);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-3);
+  flex-wrap: wrap;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.status-badge-ready {
+  background: rgba(22, 163, 74, 0.1);
+  color: var(--color-status-ready);
+}
+
+.muted {
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+}

@@ -1,0 +1,27 @@
+# Local-production parity (ASM-DOCKER-01): mirrors the production
+# Neon Postgres + pgvector environment for local development.
+#
+#   docker compose up -d
+#   psql "$DATABASE_URL" -f db/schema.sql   # or: bun run db:migrate
+#
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: context-window-db
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: context_window
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d context_window"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata:

@@ -1,0 +1,43 @@
+# dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# next.js
+.next/
+out/
+build/
+next-env.d.ts
+next-env.d.ts.timestamp
+
+# typescript incremental build info
+*.tsbuildinfo
+
+# production
+dist/
+
+# env / secrets
+.env
+.env.local
+.env.*.local
+.env.test
+
+# testing / coverage
+coverage/
+playwright-report/
+test-results/
+
+# logs
+*.log
+npm-debug.log*
+bun-debug.log*
+
+# os / editor
+.DS_Store
+*.pem
+.idea/
+.vscode/
+
+# bun
+bun.lockb
+source/bun.lock
